@@ -1,0 +1,19 @@
+# Digilent Nexys 3 (XC6SLX16-CSG324-3)
+NET "clk" LOC = "V10" | IOSTANDARD = LVCMOS33;   # 100 MHz
+NET "clk" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 10 ns HIGH 50%;
+NET "reset" LOC = "B8" | IOSTANDARD = LVCMOS33;  # BTNS (centre), active-high
+
+# Onboard LD0-LD7: Way1..Way4 Green/Yellow
+NET "leds<0>" LOC = "U16" | IOSTANDARD = LVCMOS33;
+NET "leds<1>" LOC = "V16" | IOSTANDARD = LVCMOS33;
+NET "leds<2>" LOC = "U15" | IOSTANDARD = LVCMOS33;
+NET "leds<3>" LOC = "V15" | IOSTANDARD = LVCMOS33;
+NET "leds<4>" LOC = "M11" | IOSTANDARD = LVCMOS33;
+NET "leds<5>" LOC = "N11" | IOSTANDARD = LVCMOS33;
+NET "leds<6>" LOC = "R11" | IOSTANDARD = LVCMOS33;
+NET "leds<7>" LOC = "T11" | IOSTANDARD = LVCMOS33;
+
+# Shared reds: external LEDs on Pmod JA (use series resistors, e.g. 330 ohm, to GND)
+NET "leds<8>" LOC = "T12" | IOSTANDARD = LVCMOS33;  # JA1, NS red
+NET "leds<9>" LOC = "V12" | IOSTANDARD = LVCMOS33;  # JA2, EW red
